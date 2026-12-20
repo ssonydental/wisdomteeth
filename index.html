@@ -610,6 +610,7 @@ html.qz-lock,html.qz-lock body{overflow:hidden}
 .sfg-tip b{color:var(--no)}
 .sfg-end{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:6px}
 .sfg-end[hidden],.sfg-ini[hidden]{display:none}
+.sfg-ini,.sfg-board,.sfg-end{scroll-margin:90px 0 110px}
 .sfg-grid{display:grid;gap:18px;margin-top:18px}
 .sfg-grid .sfg-box{margin-top:0}
 .sfg-board[hidden]{display:none}
@@ -1656,7 +1657,8 @@ setTimeout(function(){ document.documentElement.classList.add('reveal-all'); }, 
     var hero = document.querySelector('.hero'), bk = document.getElementById('book');
     function fs(){
       var past = matchMedia('(max-width:1040px)').matches ? scrollY > 160 : hero.getBoundingClientRect().bottom < 0, atBook = bk && bk.getBoundingClientRect().top < innerHeight;
-      fab.classList.toggle('show', past && !atBook);
+      var gm = document.getElementById('food-game'), gr = gm && gm.getBoundingClientRect(), atGame = gr && gr.top < innerHeight && gr.bottom > 0;
+      fab.classList.toggle('show', past && !atBook && !atGame);
     }
     addEventListener('scroll', fs, {passive: true}); fs();
   })();
@@ -1877,13 +1879,13 @@ setTimeout(function(){ document.documentElement.classList.add('reveal-all'); }, 
   function px(e){ var r = cv.getBoundingClientRect(); return (e.clientX - r.left) / r.width * W; }
   cv.addEventListener('pointerdown', function(e){
     if (st.mode === 'ready'){ e.preventDefault(); start(); st.tx = px(e); return; }
-    if (st.mode === 'over'){ if (st.t > 0.6){ e.preventDefault(); start(); } return; }
+    if (st.mode === 'over') return;
     e.preventDefault(); st.tx = px(e);
   });
   cv.addEventListener('pointermove', function(e){ if (st.mode === 'run' && (e.pointerType === 'mouse' || e.buttons || e.pressure)) st.tx = px(e); });
   cv.addEventListener('keydown', function(e){
-    if (e.code === 'Space' || e.code === 'Enter'){ e.preventDefault(); if (st.mode !== 'run') start(); return; }
-    if (e.code === 'ArrowLeft' || e.code === 'ArrowRight'){ e.preventDefault(); keys[e.code] = 1; if (st.mode === 'ready') start(); }
+    if (e.code === 'Space' || e.code === 'Enter'){ e.preventDefault(); if (st.mode === 'ready') start(); return; }
+    if (e.code === 'ArrowLeft' || e.code === 'ArrowRight'){ e.preventDefault(); if (st.mode === 'run') keys[e.code] = 1; else if (st.mode === 'ready'){ keys[e.code] = 1; start(); } }
   });
   cv.addEventListener('keyup', function(e){ keys[e.code] = 0; });
   cv.addEventListener('blur', function(){ keys = {}; });
@@ -1935,6 +1937,10 @@ setTimeout(function(){ document.documentElement.classList.add('reveal-all'); }, 
       iniEl.hidden = false; endEl.hidden = true; msgEl.textContent = ''; inEl.value = '';
       if (matchMedia('(pointer:fine)').matches) inEl.focus({preventScroll: true});
     } else { iniEl.hidden = true; endEl.hidden = false; }
+    if (matchMedia('(max-width:899px)').matches){
+      var tgt = qualifies(s) ? iniEl : boardEl, sm = matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth';
+      setTimeout(function(){ tgt.scrollIntoView({behavior: sm, block: 'center'}); }, 450);
+    }
   }
   inEl.addEventListener('input', function(){ var v = inEl.value.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 3); if (v !== inEl.value) inEl.value = v; });
   iniEl.addEventListener('submit', function(e){
