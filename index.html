@@ -60,7 +60,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Archivo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Archivo:wght@300;400;500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -594,6 +594,52 @@ html.qz-lock,html.qz-lock body{overflow:hidden}
 .fmc[data-v="skip"]{--c:var(--no);--bg:#F8E5E0}
 @media (min-width:860px){.fmenu{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}}
 
+/* soft food catch game */
+.sfg{margin-top:34px;background:#fff;border:1px solid var(--rule);border-radius:18px;padding:26px 24px;scroll-margin-top:90px}
+.sfg-tag{--c:var(--primary)}
+.sfg h3{font-family:'Playfair Display',serif;font-weight:400;font-size:1.7rem;color:var(--ink);margin-bottom:6px}
+.sfg-head p:not(.fmc-h){font-size:.95rem;color:var(--ink-soft);max-width:62ch;text-wrap:pretty}
+.sfg-box{position:relative;margin-top:18px;border-radius:14px;overflow:hidden;background:var(--wash)}
+#sfg-cv{display:block;width:100%;height:auto;cursor:pointer;touch-action:manipulation;outline:none}
+#sfg-cv.run{touch-action:none;cursor:grab}
+#sfg-cv:focus-visible{box-shadow:inset 0 0 0 3px var(--primary)}
+.sfg-hud{position:absolute;top:10px;left:14px;right:14px;display:flex;gap:16px;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint);pointer-events:none}
+.sfg-hud b{color:var(--ink);font-variant-numeric:tabular-nums}
+.sfg-lives{margin-left:auto;color:var(--no);font-size:1rem;letter-spacing:.12em;line-height:1}
+.sfg-tip{margin-top:14px;min-height:3.2em;font-size:.98rem;color:var(--ink-soft);text-wrap:pretty}
+.sfg-tip b{color:var(--no)}
+.sfg-end{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:6px}
+.sfg-end[hidden],.sfg-ini[hidden]{display:none}
+.sfg-grid{display:grid;gap:18px;margin-top:18px}
+.sfg-grid .sfg-box{margin-top:0}
+.sfg-board[hidden]{display:none}
+@media (min-width:900px){.sfg-grid.show-board{grid-template-columns:minmax(0,1fr) 280px;align-items:start}}
+.sfg-grid.show-board .sfg-board{animation:sfgin .35s ease-out}
+@keyframes sfgin{from{opacity:0;transform:translateY(8px)}}
+.sfg-ini{margin-top:4px;padding:18px;border-radius:14px;background:var(--deep);color:#fff}
+.sfg-ini-h{font-family:'Press Start 2P',monospace;font-size:.72rem;line-height:1.9;color:var(--gold);text-transform:uppercase;animation:sfgblink 1s steps(2) infinite}
+.sfg-ini-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px}
+#sfg-ini-in{width:8.2em;min-height:54px;padding:0 14px;border:2px solid var(--gold);border-radius:8px;background:#021F1D;color:#fff;font:1.25rem 'Press Start 2P',monospace;letter-spacing:.3em;text-transform:uppercase;outline:none}
+#sfg-ini-in:focus{box-shadow:0 0 0 4px rgba(240,192,64,.35)}
+#sfg-ini-in::placeholder{color:rgba(255,255,255,.25)}
+.sfg-ini .btn-primary{background:var(--gold);border-color:var(--gold);color:var(--deep)}
+.sfg-ini-msg{margin-top:8px;font-size:.88rem;color:#FFD9CF;min-height:1.3em}
+.sfg-board{background:var(--deep);color:#fff;border-radius:14px;padding:22px 18px;font-family:'Press Start 2P',monospace;box-shadow:inset 0 0 0 3px #0A4D49,inset 0 0 0 6px var(--deep),inset 0 0 0 8px var(--gold)}
+.sfg-board-h{font-size:.9rem;color:var(--gold);text-align:center;text-transform:uppercase;line-height:1.5}
+.sfg-board-sub{font-size:.6rem;color:#7FE0D6;text-align:center;margin:6px 0 14px;text-transform:uppercase;animation:sfgblink 1.4s steps(2) infinite}
+.sfg-list{list-style:none;counter-reset:r;font-size:.72rem;line-height:1}
+.sfg-list li{counter-increment:r;display:grid;grid-template-columns:3.4em 1fr auto;gap:8px;padding:7px 4px;border-radius:4px}
+.sfg-list li::before{content:counter(r) attr(data-sfx);color:#7FE0D6}
+.sfg-list li:nth-child(1){color:var(--gold)}
+.sfg-list li .ini{letter-spacing:.2em}
+.sfg-list li.empty{color:rgba(255,255,255,.3)}
+.sfg-list li.me{background:var(--gold);color:var(--deep);animation:sfgblink .6s steps(2) 6}
+.sfg-list li.me::before{color:var(--deep)}
+.sfg-board-note{margin-top:14px;font-family:'Archivo',sans-serif;font-size:.78rem;color:rgba(255,255,255,.65);text-align:center}
+@keyframes sfgblink{50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.sfg-ini-h,.sfg-board-sub,.sfg-list li.me,.sfg-grid.show-board .sfg-board{animation:none}}
+.sfg-foot{margin-top:16px;padding-top:14px;border-top:1px solid var(--rule);font-size:.86rem;color:var(--ink-faint)}
+
 /* dry socket */
 .ds{display:grid;gap:22px;margin-top:30px}
 .ds-clock{background:var(--primary-deep);color:#fff;border-radius:20px;padding:28px 24px}
@@ -1102,6 +1148,40 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <p>These can irritate the site or disturb the clot.</p>
           <ul><li>Chips</li><li>Nuts</li><li>Seeds</li><li>Rice</li><li>Popcorn</li><li>Spicy or acidic foods</li><li>Sticky candy</li><li>Alcohol</li><li>Carbonated drinks</li><li>Anything through a straw</li><li>Hot drinks or soup</li></ul>
         </div>
+      </div>
+      <div class="sfg" id="food-game">
+        <div class="sfg-head">
+          <p class="fmc-h sfg-tag"><i></i>Healing at home?</p>
+          <h3>Play Soft Food Catch</h3>
+          <p>Slide the tooth to catch soft foods. Dodge the ones on the Hold Off list. Three strikes and you're out. Make the Top 10 and put your initials on the board.</p>
+        </div>
+        <div class="sfg-grid" id="sfg-grid">
+          <div class="sfg-play">
+            <div class="sfg-box">
+              <canvas id="sfg-cv" width="720" height="340" tabindex="0" role="img" aria-label="Soft Food Catch game. Tap to start, then drag or use the arrow keys to move the tooth."></canvas>
+              <div class="sfg-hud" aria-hidden="true"><span>Score <b id="sfg-score">0</b></span><span>Best <b id="sfg-best">0</b></span><span class="sfg-lives" id="sfg-lives">&#9829;&#9829;&#9829;</span></div>
+            </div>
+            <p class="sfg-tip" id="sfg-tip" aria-live="polite">Tip: every food you dodge comes with a reason why.</p>
+            <form class="sfg-ini" id="sfg-ini" hidden>
+              <p class="sfg-ini-h">New high score!<br>Enter your initials</p>
+              <div class="sfg-ini-row">
+                <input id="sfg-ini-in" maxlength="3" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="AAA" aria-label="Your initials, up to 3 letters">
+                <button type="submit" class="btn btn-primary">Save</button>
+              </div>
+              <p class="sfg-ini-msg" id="sfg-ini-msg" aria-live="polite"></p>
+            </form>
+            <div class="sfg-end" id="sfg-end" hidden>
+              <button type="button" class="btn btn-primary" id="sfg-again">Play Again</button>
+            </div>
+          </div>
+          <aside class="sfg-board" id="sfg-board" aria-labelledby="sfg-board-h" hidden>
+            <p class="sfg-board-h" id="sfg-board-h">High Scores</p>
+            <p class="sfg-board-sub">Top 10</p>
+            <ol class="sfg-list" id="sfg-list"></ol>
+            <p class="sfg-board-note" id="sfg-board-note">Initials only, please.</p>
+          </aside>
+        </div>
+        <p class="sfg-foot">A game, not medical advice. Questions while you heal? <a href="tel:5165007400" data-track="call" data-loc="wt-food-game">Call (516) 500-7400</a>, after hours too.</p>
       </div>
     </div>
   </section>
@@ -1734,6 +1814,247 @@ setTimeout(function(){ document.documentElement.classList.add('reveal-all'); }, 
     build();
   })();
 
+})();
+</script>
+<script>
+/* Soft Food Catch: catch soft foods, dodge the Hold Off list. Best score stays on this device only. */
+(function(){
+  var cv = document.getElementById('sfg-cv'); if (!cv) return;
+  var cx = cv.getContext('2d'), W = 720, H = 340;
+  var INK = '#13211F', TEAL = '#0C7B76', BRIGHT = '#12A69B', GOLD = '#F0C040', NO = '#A3412E', OK = '#1C7A4A';
+  var EMOJI = '"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+  var GOOD = [['🍦','Ice cream'],['🍮','Pudding'],['🥣','Yogurt'],['🥑','Avocado'],['🍌','Mashed banana'],['🥚','Scrambled eggs'],['🍝','Soft pasta'],['🥔','Mashed potatoes'],['🥛','Milkshake'],['🍲','Lukewarm soup']];
+  var BAD = [
+    ['🍿','Popcorn','Small pieces can get stuck in the socket.'],
+    ['🥜','Nuts','Small pieces can get stuck in the socket.'],
+    ['🍚','Rice','Small pieces can get stuck in the socket.'],
+    ['🌶️','Spicy food','Spicy or acidic foods can sting and irritate healing gums.'],
+    ['🥤','Straw','Sucking through a straw can pull the clot out. That is how dry socket starts.'],
+    ['☕','Hot coffee','Heat can disturb the clot and slow healing. Let it cool first.'],
+    ['🍕','Pizza','Crunchy or hard foods can poke the site and leave bits behind.'],
+    ['🥨','Pretzels','Crunchy or hard foods can poke the site and leave bits behind.'],
+    ['🍬','Sticky candy','Sticky or chewy foods can pull at the site.'],
+    ['🍟','Fries','Crunchy or hard foods can poke the site and leave bits behind.']
+  ];
+  var sEl = document.getElementById('sfg-score'), bEl = document.getElementById('sfg-best'), lEl = document.getElementById('sfg-lives');
+  var tipEl = document.getElementById('sfg-tip'), endEl = document.getElementById('sfg-end');
+  var KEY = 'ssony-softfood-best', best = 0;
+  try { best = +localStorage.getItem(KEY) || 0; } catch(e){}
+  bEl.textContent = best;
+  var st, raf = 0, last = 0, visible = false, keys = {};
+
+  function fit(){
+    var bw = cv.parentNode.clientWidth || 720;
+    W = Math.max(300, Math.min(720, Math.round(bw))); H = W < 560 ? 400 : 340;
+    var dpr = Math.min(2, window.devicePixelRatio || 1);
+    cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    cv.style.aspectRatio = W + '/' + H;
+    if (st){ st.x = Math.min(Math.max(st.x, 30), W - 30); st.tx = st.x; draw(); }
+  }
+  function reset(mode){
+    st = {mode: mode || 'ready', t: 0, x: W / 2, tx: W / 2, score: 0, lives: 3, foods: [], next: 0.6, fx: [], hurt: 0, caught: 0};
+    sEl.textContent = '0'; lives();
+  }
+  function lives(){ lEl.textContent = '♥♥♥'.slice(0, st.lives) + '♡♡♡'.slice(0, 3 - st.lives); }
+  addEventListener('resize', fit);
+  reset(); fit();
+
+  function start(){
+    reset('run'); endEl.hidden = true; iniEl.hidden = true; showBoard(false); cv.classList.add('run');
+    tipEl.textContent = 'Catch the soft foods. Dodge the rest.';
+    if (window.track) track('game_start', {game: 'soft_food_catch', location: 'wt-food'});
+    loop();
+  }
+  function over(){
+    st.mode = 'over'; st.t = 0; st.foods = []; cv.classList.remove('run');
+    var s = st.score, nb = s > best;
+    if (nb){ best = s; bEl.textContent = best; try { localStorage.setItem(KEY, best); } catch(e){} }
+    st.newBest = nb; afterGame(s);
+    if (window.track) track('game_over', {game: 'soft_food_catch', score: s, new_best: nb});
+  }
+
+  /* input */
+  function px(e){ var r = cv.getBoundingClientRect(); return (e.clientX - r.left) / r.width * W; }
+  cv.addEventListener('pointerdown', function(e){
+    if (st.mode === 'ready'){ e.preventDefault(); start(); st.tx = px(e); return; }
+    if (st.mode === 'over'){ if (st.t > 0.6){ e.preventDefault(); start(); } return; }
+    e.preventDefault(); st.tx = px(e);
+  });
+  cv.addEventListener('pointermove', function(e){ if (st.mode === 'run' && (e.pointerType === 'mouse' || e.buttons || e.pressure)) st.tx = px(e); });
+  cv.addEventListener('keydown', function(e){
+    if (e.code === 'Space' || e.code === 'Enter'){ e.preventDefault(); if (st.mode !== 'run') start(); return; }
+    if (e.code === 'ArrowLeft' || e.code === 'ArrowRight'){ e.preventDefault(); keys[e.code] = 1; if (st.mode === 'ready') start(); }
+  });
+  cv.addEventListener('keyup', function(e){ keys[e.code] = 0; });
+  cv.addEventListener('blur', function(){ keys = {}; });
+  document.getElementById('sfg-again').addEventListener('click', function(e){ start(); if (!e.detail) cv.focus({preventScroll: true}); });
+
+  /* Arcade leaderboard: Top 10, initials only.
+     LB_URL is the Google Apps Script web app from leaderboard.gs. While it is empty, the board is kept on each device. */
+  var LB_URL = '';
+  var BLOCK = ['ASS','FUK','FUC','FCK','FKU','SHT','CUM','DIK','DIC','COK','KKK','NIG','NGR','FAG','SEX','TIT','XXX','WTF','BCH','VAG','PNS','JIZ','KYS','HOE','NAZ','SUK','SUX','DMN','PIS','POO','PEE','FML'];
+  var listEl = document.getElementById('sfg-list'), iniEl = document.getElementById('sfg-ini'), inEl = document.getElementById('sfg-ini-in'), msgEl = document.getElementById('sfg-ini-msg'), noteEl = document.getElementById('sfg-board-note');
+  var top10 = [], pending = 0;
+  function sortB(l){ return l.filter(function(r){ return r && /^[A-Z]{1,3}$/.test(r.i) && r.s > 0; }).sort(function(a, b){ return b.s - a.s || (a.t || 0) - (b.t || 0); }).slice(0, 10); }
+  var localB = {
+    list: function(){ var l = []; try { l = JSON.parse(localStorage.getItem('ssony-softfood-board')) || []; } catch(e){} return Promise.resolve(sortB(l)); },
+    add: function(i, s){ return localB.list().then(function(l){ l.push({i: i, s: s, t: Date.now()}); l = sortB(l); try { localStorage.setItem('ssony-softfood-board', JSON.stringify(l)); } catch(e){} return l; }); }
+  };
+  var remoteB = LB_URL ? {
+    list: function(){ return fetch(LB_URL).then(function(r){ return r.json(); }).then(function(d){ return sortB(d.top || []); }); },
+    add: function(i, s){ return fetch(LB_URL, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify({i: i, s: s})}).then(function(r){ return r.json(); }).then(function(d){ if (!d.ok) throw new Error('rejected'); return sortB(d.top || []); }); }
+  } : null;
+  function board(){ return window.SFG_BOARD || remoteB || localB; }
+  var SFX = ['ST','ND','RD'];
+  function render(meIdx){
+    listEl.textContent = '';
+    for (var k = 0; k < 10; k++){
+      var r = top10[k], li = document.createElement('li'), a = document.createElement('span'), b = document.createElement('span');
+      li.setAttribute('data-sfx', SFX[k] || 'TH');
+      a.className = 'ini'; b.className = 'sc';
+      a.textContent = r ? r.i : '---'; b.textContent = r ? String(r.s) : '0';
+      if (!r) li.className = 'empty';
+      if (k === meIdx) li.className = 'me';
+      li.appendChild(a); li.appendChild(b); listEl.appendChild(li);
+    }
+  }
+  function loadBoard(){
+    board().list().then(function(l){ top10 = l; render(-1); }, function(){ noteEl.textContent = 'High scores are taking a break. Your best still counts.'; });
+  }
+  document.addEventListener('sfg:board', loadBoard);
+  render(-1); loadBoard();
+  function qualifies(s){ return s > 0 && (top10.length < 10 || s > top10[top10.length - 1].s); }
+  var boardEl = document.getElementById('sfg-board'), gridEl = document.getElementById('sfg-grid');
+  function showBoard(on){
+    if (boardEl.hidden === !on) return;
+    boardEl.hidden = !on; gridEl.classList.toggle('show-board', on); fit();
+  }
+  function afterGame(s){
+    pending = s; render(-1); showBoard(true);
+    if (qualifies(s)){
+      iniEl.hidden = false; endEl.hidden = true; msgEl.textContent = ''; inEl.value = '';
+      if (matchMedia('(pointer:fine)').matches) inEl.focus({preventScroll: true});
+    } else { iniEl.hidden = true; endEl.hidden = false; }
+  }
+  inEl.addEventListener('input', function(){ var v = inEl.value.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 3); if (v !== inEl.value) inEl.value = v; });
+  iniEl.addEventListener('submit', function(e){
+    e.preventDefault();
+    var ini = inEl.value.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 3);
+    if (!ini){ msgEl.textContent = 'Type 1 to 3 letters.'; return; }
+    if (BLOCK.indexOf(ini) > -1){ msgEl.textContent = 'Pick different initials.'; return; }
+    var s = pending; if (!s) return; pending = 0;
+    msgEl.textContent = 'Saving...';
+    board().add(ini, s).then(function(l){
+      top10 = l; var me = -1;
+      for (var k = 0; k < l.length; k++) if (l[k].i === ini && l[k].s === s){ me = k; break; }
+      render(me); iniEl.hidden = true; endEl.hidden = false;
+      if (window.track) track('leaderboard_submit', {game: 'soft_food_catch', score: s, rank: me + 1});
+    }, function(){ msgEl.textContent = 'Could not save right now. Try again later.'; endEl.hidden = false; });
+  });
+
+  /* drawing */
+  function tooth(x, y, t, sad){
+    var b = st.mode === 'run' ? Math.sin(t * 14) * 1.5 : 0;
+    cx.save(); cx.translate(x, y + b); cx.scale(1.25, 1.25);
+    cx.lineWidth = 2.6; cx.strokeStyle = INK; cx.fillStyle = st.hurt > 0 ? '#F8E5E0' : '#fff';
+    cx.beginPath();
+    cx.moveTo(-17, -34); cx.bezierCurveTo(-19, -48, -6, -50, 0, -44); cx.bezierCurveTo(6, -50, 19, -48, 17, -34);
+    cx.bezierCurveTo(16, -24, 12, -18, 11, -10); cx.lineTo(10, -1); cx.quadraticCurveTo(6, 1, 4, -4);
+    cx.lineTo(2, -14); cx.quadraticCurveTo(0, -17, -2, -14);
+    cx.lineTo(-4, -4); cx.quadraticCurveTo(-6, 1, -10, -1); cx.lineTo(-11, -10);
+    cx.bezierCurveTo(-12, -18, -16, -24, -17, -34); cx.closePath(); cx.fill(); cx.stroke();
+    cx.fillStyle = INK;
+    if (sad){
+      cx.lineWidth = 2; [-6, 7].forEach(function(o){ cx.beginPath(); cx.moveTo(o - 3, -37); cx.lineTo(o + 3, -31); cx.moveTo(o + 3, -37); cx.lineTo(o - 3, -31); cx.stroke(); });
+      cx.beginPath(); cx.arc(1, -22, 4, 1.15 * Math.PI, 1.85 * Math.PI); cx.stroke();
+    } else {
+      cx.beginPath(); cx.arc(-6, -34, 2.4, 0, 7); cx.arc(7, -34, 2.4, 0, 7); cx.fill();
+      cx.lineWidth = 2; cx.beginPath(); cx.arc(1, -29, 5, 0.12 * Math.PI, 0.88 * Math.PI); cx.stroke();
+    }
+    cx.strokeStyle = BRIGHT; cx.lineWidth = 2; cx.beginPath(); cx.moveTo(-11, -40); cx.quadraticCurveTo(-12, -44, -8, -45); cx.stroke();
+    cx.restore();
+  }
+  function food(f){
+    cx.textAlign = 'center'; cx.textBaseline = 'middle';
+    cx.font = '34px ' + EMOJI; cx.fillText(f.e, f.x, f.y);
+    cx.font = '600 11px Archivo,sans-serif';
+    var w = cx.measureText(f.n).width + 12;
+    cx.fillStyle = 'rgba(255,255,255,.92)'; cx.beginPath(); cx.roundRect ? cx.roundRect(f.x - w / 2, f.y + 20, w, 17, 8) : cx.rect(f.x - w / 2, f.y + 20, w, 17); cx.fill();
+    cx.fillStyle = INK; cx.fillText(f.n, f.x, f.y + 29);
+  }
+  function draw(){
+    cx.clearRect(0, 0, W, H);
+    var gy = H - 22;
+    cx.fillStyle = '#D5EAE5'; cx.fillRect(0, gy, W, H - gy);
+    cx.strokeStyle = TEAL; cx.lineWidth = 2; cx.beginPath(); cx.moveTo(0, gy + 0.5); cx.lineTo(W, gy + 0.5); cx.stroke();
+    st.foods.forEach(food);
+    st.fx.forEach(function(p){
+      cx.globalAlpha = Math.max(0, 1 - p.t / 0.9); cx.textAlign = 'center'; cx.textBaseline = 'middle';
+      cx.font = '700 18px Archivo,sans-serif'; cx.fillStyle = p.good ? OK : NO; cx.fillText(p.s, p.x, p.y - p.t * 40);
+      cx.globalAlpha = 1;
+    });
+    tooth(st.x, gy, st.t, st.mode === 'over');
+    cx.textAlign = 'center'; cx.textBaseline = 'alphabetic'; cx.fillStyle = INK;
+    if (st.mode === 'ready'){
+      cx.font = '400 ' + (W < 560 ? 26 : 30) + 'px "Playfair Display",Georgia,serif'; cx.fillText('Soft Food Catch', W / 2, H * 0.36);
+      cx.font = '700 13px Archivo,sans-serif'; cx.fillStyle = TEAL; cx.fillText(W < 560 ? 'TAP TO START' : 'TAP, CLICK OR PRESS SPACE TO START', W / 2, H * 0.36 + 30);
+    }
+    if (st.mode === 'over'){
+      cx.fillStyle = INK; cx.font = '400 30px "Playfair Display",Georgia,serif'; cx.fillText('Score: ' + st.score, W / 2, H * 0.3);
+      cx.font = '700 13px Archivo,sans-serif'; cx.fillStyle = st.newBest ? '#9A7310' : TEAL;
+      cx.fillText(st.newBest ? 'NEW PERSONAL BEST!' : 'BEST: ' + best, W / 2, H * 0.3 + 28);
+      cx.fillStyle = INK; cx.fillText(st.caught + ' SOFT FOODS CAUGHT', W / 2, H * 0.3 + 50);
+    }
+  }
+
+  /* game loop */
+  function step(dt){
+    st.t += dt;
+    st.fx.forEach(function(p){ p.t += dt; }); st.fx = st.fx.filter(function(p){ return p.t < 0.9; });
+    if (st.mode !== 'run') return;
+    st.hurt = Math.max(0, st.hurt - dt);
+    if (keys.ArrowLeft) st.tx = st.x - 60; if (keys.ArrowRight) st.tx = st.x + 60;
+    st.tx = Math.min(Math.max(st.tx, 28), W - 28);
+    var d = st.tx - st.x, mv = 900 * dt; st.x += Math.abs(d) < mv ? d : (d > 0 ? mv : -mv);
+    var lvl = Math.min(1, st.t / 75), sp = 130 + lvl * 230, badP = 0.34 + lvl * 0.18;
+    st.next -= dt;
+    if (st.next <= 0){
+      var bad = Math.random() < badP, src = bad ? BAD : GOOD, it = src[Math.random() * src.length | 0];
+      st.foods.push({x: 30 + Math.random() * (W - 60), y: -30, v: sp * (0.85 + Math.random() * 0.3), e: it[0], n: it[1], why: it[2], bad: bad});
+      st.next = 0.95 - lvl * 0.5 + Math.random() * 0.35;
+    }
+    var gy = H - 22;
+    for (var i = st.foods.length - 1; i >= 0; i--){
+      var f = st.foods[i]; f.y += f.v * dt;
+      if (!f.done && f.y > gy - 78 && f.y < gy - 30 && Math.abs(f.x - st.x) < 34){
+        f.done = 1; st.foods.splice(i, 1);
+        if (f.bad){
+          st.lives--; st.hurt = 0.4; lives();
+          st.fx.push({x: f.x, y: f.y, s: 'Ouch!', good: false, t: 0});
+          tipEl.innerHTML = '<b>' + f.n + '?</b> ' + f.why;
+          if (st.lives <= 0){ over(); return; }
+        } else {
+          st.score += 10; st.caught++;
+          st.fx.push({x: f.x, y: f.y, s: '+10', good: true, t: 0});
+        }
+        sEl.textContent = st.score; continue;
+      }
+      if (f.y > H + 40) st.foods.splice(i, 1);
+    }
+  }
+  function loop(){
+    if (raf) return; last = performance.now();
+    raf = requestAnimationFrame(function f(now){
+      var dt = Math.min(0.05, (now - last) / 1000); last = now; step(dt); draw();
+      if (visible && (st.mode === 'run' || st.fx.length)) raf = requestAnimationFrame(f); else raf = 0;
+    });
+  }
+  setInterval(function(){ if (st.mode === 'over') st.t += 0.1; }, 100);
+  if ('IntersectionObserver' in window){
+    new IntersectionObserver(function(en){ visible = en[0].isIntersecting; if (visible && st.mode === 'run') loop(); }).observe(cv);
+  } else visible = true;
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+  draw();
 })();
 </script>
 </body>

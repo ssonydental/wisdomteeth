@@ -21,3 +21,9 @@ The `CNAME` file keeps the custom domain set across deploys.
 ## After go-live
 - Confirm https://wisdomteeth.ssonydental.com/ loads with the padlock, then submit the sitemap in Google Search Console.
 - Verify GTM fires and the pain picker, signs checker, food check and FAQ search push to dataLayer.
+
+## Soft Food Catch game
+- Arcade game at the end of the What Can I Eat section (`#food-game`). Events: `game_start`, `game_over`, `leaderboard_submit`.
+- Top 10 leaderboard: deploy `tools/leaderboard.gs` as a Google Apps Script web app and paste its `/exec` URL into `LB_URL` in index.html. While `LB_URL` is empty, each device keeps its own Top 10.
+- The post-op sheet's QR code points to `/?utm_source=postop_sheet&utm_medium=qr#food`.
+
