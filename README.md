@@ -24,6 +24,6 @@ The `CNAME` file keeps the custom domain set across deploys.
 
 ## Soft Food Catch game
 - Arcade game at the end of the What Can I Eat section (`#food-game`). Events: `game_start`, `game_over`, `leaderboard_submit`.
-- Top 10 leaderboard: deploy `tools/leaderboard.gs` as a Google Apps Script web app and paste its `/exec` URL into `LB_URL` in index.html. While `LB_URL` is empty, each device keeps its own Top 10.
+- Top 10 leaderboard: `tools/leaderboard.gs` runs as the "Soft Food Catch Leaderboard" Apps Script (richard.chen@ssonydental.com) and saves to the "Soft Food Catch Scores" Google Sheet. Its web app URL is `LB_URL` in index.html. Delete a row in the sheet to remove a score. If `LB_URL` is emptied, each device keeps its own Top 10.
 - The post-op sheet's QR code points to `/?utm_source=postop_sheet&utm_medium=qr#food`.
 

@@ -6,7 +6,8 @@
  *
  * Setup (one time):
  * 1. Create a new Google Sheet, e.g. "Soft Food Catch Scores".
- * 2. Extensions > Apps Script. Replace the code with this file. Save.
+ * 2. Extensions > Apps Script (or a standalone project at script.new with SHEET_ID set).
+ *    Replace the code with this file. Save.
  * 3. Deploy > New deployment > type "Web app".
  *    Execute as: Me. Who has access: Anyone. Deploy, and authorize.
  * 4. Copy the web app URL (ends in /exec) into LB_URL in index.html.
@@ -14,6 +15,7 @@
  * To remove a bad entry, delete its row in the "Scores" tab.
  */
 
+var SHEET_ID = '179G0G8pLTuJv8GIlBOtdxrK7Y8F1vIRMSBFR_1BT9no'; // the "Soft Food Catch Scores" Google Sheet
 var SHEET = 'Scores';
 var MAX_SCORE = 20000;          // well above any realistic run
 var MAX_ROWS = 300;             // the sheet trims itself to the best rows
@@ -21,7 +23,7 @@ var MAX_POSTS_PER_MIN = 30;     // simple flood guard across all players
 var BLOCK = ['ASS','FUK','FUC','FCK','FKU','SHT','CUM','DIK','DIC','COK','KKK','NIG','NGR','FAG','SEX','TIT','XXX','WTF','BCH','VAG','PNS','JIZ','KYS','HOE','NAZ','SUK','SUX','DMN','PIS','POO','PEE','FML'];
 
 function sheet_() {
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var ss = SHEET_ID ? SpreadsheetApp.openById(SHEET_ID) : SpreadsheetApp.getActiveSpreadsheet();
   var sh = ss.getSheetByName(SHEET);
   if (!sh) {
     sh = ss.insertSheet(SHEET);

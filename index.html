@@ -1890,8 +1890,8 @@ setTimeout(function(){ document.documentElement.classList.add('reveal-all'); }, 
   document.getElementById('sfg-again').addEventListener('click', function(e){ start(); if (!e.detail) cv.focus({preventScroll: true}); });
 
   /* Arcade leaderboard: Top 10, initials only.
-     LB_URL is the Google Apps Script web app from leaderboard.gs. While it is empty, the board is kept on each device. */
-  var LB_URL = '';
+     LB_URL is the Google Apps Script web app from leaderboard.gs. If it is emptied, the board is kept on each device. */
+  var LB_URL = 'https://script.google.com/macros/s/AKfycbycgQUCUg5bqnW3-GbrkkeIDcs8Px95hA6d4VPOyELwvlLjVmNRgZmpe0XzyogkFiLZ/exec';
   var BLOCK = ['ASS','FUK','FUC','FCK','FKU','SHT','CUM','DIK','DIC','COK','KKK','NIG','NGR','FAG','SEX','TIT','XXX','WTF','BCH','VAG','PNS','JIZ','KYS','HOE','NAZ','SUK','SUX','DMN','PIS','POO','PEE','FML'];
   var listEl = document.getElementById('sfg-list'), iniEl = document.getElementById('sfg-ini'), inEl = document.getElementById('sfg-ini-in'), msgEl = document.getElementById('sfg-ini-msg'), noteEl = document.getElementById('sfg-board-note');
   var top10 = [], pending = 0;
