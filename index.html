@@ -1660,7 +1660,7 @@ setTimeout(function(){ document.documentElement.classList.add('reveal-all'); }, 
       var gm = document.getElementById('food-game'), gr = gm && gm.getBoundingClientRect(), atGame = gr && gr.top < innerHeight && gr.bottom > 0;
       fab.classList.toggle('show', past && !atBook && !atGame);
     }
-    addEventListener('scroll', fs, {passive: true}); fs();
+    addEventListener('scroll', fs, {passive: true}); addEventListener('load', fs); addEventListener('hashchange', fs); addEventListener('resize', fs); fs(); setTimeout(fs, 800);
   })();
 
   /* recovery */
